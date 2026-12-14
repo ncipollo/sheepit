@@ -1,6 +1,7 @@
 pub mod branch;
 pub mod clone;
 pub mod commit;
+mod credentials;
 pub mod path;
 mod reference;
 pub mod remote;
