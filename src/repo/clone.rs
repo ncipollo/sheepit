@@ -1,7 +1,7 @@
 use std::path::Path;
 use git2;
 use git2::{Error, Repository};
-use crate::repo::ssh;
+use crate::repo::credentials;
 
 pub struct GitCloner {}
 
@@ -12,7 +12,7 @@ impl GitCloner {
 
     pub fn clone<P: AsRef<Path>>(&self, repo_url: &str, path: P) -> Result<Repository, Error> {
         let mut callbacks = git2::RemoteCallbacks::new();
-        ssh::add_credentials_to_callbacks(&mut callbacks);
+        credentials::add_credentials_to_callbacks(&mut callbacks, git2::Config::open_default()?);
         // Prepare fetch options.
         let mut fetch_options = git2::FetchOptions::new();
         fetch_options.remote_callbacks(callbacks);

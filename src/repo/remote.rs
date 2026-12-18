@@ -1,6 +1,6 @@
 use git2::{Direction, Error, PushOptions, RemoteCallbacks, Repository};
 use crate::error::SheepError;
-use crate::repo::{reference, ssh};
+use crate::repo::{credentials, reference};
 
 pub struct GitRemotes;
 
@@ -37,7 +37,7 @@ impl GitRemotes {
                 remote_name: &str) -> Result<(), Error> {
         // Prepare credentials for remote connection.
         let mut callbacks = RemoteCallbacks::new();
-        ssh::add_credentials_to_callbacks(&mut callbacks);
+        credentials::add_credentials_to_callbacks(&mut callbacks, repository.config()?);
 
         // Connect to remote with authentication
         let mut remote = repository.find_remote(remote_name)?;
@@ -45,7 +45,7 @@ impl GitRemotes {
 
         // Prepare push options with authentication.
         let mut push_callbacks = RemoteCallbacks::new();
-        ssh::add_credentials_to_callbacks(&mut push_callbacks);
+        credentials::add_credentials_to_callbacks(&mut push_callbacks, repository.config()?);
         let mut push_options = PushOptions::new();
         push_options.remote_callbacks(push_callbacks);
 
