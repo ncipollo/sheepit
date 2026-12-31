@@ -24,7 +24,7 @@ impl<'a> ProjectVersion<'a> {
         version_list.latest_version().unwrap_or(Self::default_version())
     }
 
-    fn tag_token_trimmer(config: &Config) -> Option<TokenTrimmer> {
+    fn tag_token_trimmer(config: &Config) -> Option<TokenTrimmer<'_>> {
         let tag_pattern = &config.repository.tag_pattern;
         TokenTrimmer::new(tag_pattern, "{version}")
     }

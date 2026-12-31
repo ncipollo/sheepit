@@ -5,7 +5,7 @@ pub struct GitCommits {
     default_branch: String,
 }
 
-pub fn find_last_commit(repo: &Repository) -> Result<Commit, Error> {
+pub fn find_last_commit(repo: &Repository) -> Result<Commit<'_>, Error> {
     let obj = repo.head()?.resolve()?.peel(ObjectType::Commit)?;
     obj.into_commit()
         .map_err(|_| Error::from_str("Couldn't find commit"))
