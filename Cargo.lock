@@ -815,7 +815,7 @@ dependencies = [
 
 [[package]]
 name = "sheepit"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "clap",
  "clap_complete_command",
